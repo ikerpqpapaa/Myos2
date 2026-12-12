@@ -1,0 +1,26 @@
+name: Build ISO
+on: workflow_dispatch
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build inside Debian 13
+        run: |
+          sudo mkdir -p /mnt/lb
+          docker run --rm --privileged -e MIN_FREE_GB=12 \
+            -v "$PWD:/work" -v /mnt/lb:/var/tmp \
+            debian:trixie bash /work/build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: iso
+          path: |
+            *.iso
+            *.sha256
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: build-log
+          path: build.log

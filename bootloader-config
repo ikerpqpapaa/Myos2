@@ -1,0 +1,12 @@
+#!/bin/sh
+# Offline replacement: everything GRUB needs is already in the image.
+set -e
+# Find the new system's mount point. Empty means we are already inside it.
+TARGET=$(awk '$2 ~ /calamares-root-[^\/]*\/proc$/ {sub(/\/proc$/,"",$2); print $2; exit}' /proc/mounts)
+run() { if [ -n "$TARGET" ]; then chroot "$TARGET" "$@"; else "$@"; fi; }
+
+run test -x /usr/sbin/grub-install
+if [ -d /sys/firmware/efi ]; then
+    echo "EFI install: removing the BIOS-only grub-pc package"
+    run env DEBIAN_FRONTEND=noninteractive apt-get remove -y grub-pc
+fi

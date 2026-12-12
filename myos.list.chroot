@@ -1,0 +1,25 @@
+# Minimal desktop
+xorg
+sddm
+sddm-theme-breeze
+plasma-desktop
+plasma-workspace
+kwin-x11
+kscreen
+systemsettings
+polkit-kde-agent-1
+plasma-nm
+network-manager
+konsole
+dolphin
+sudo
+user-setup
+# Installer
+calamares
+calamares-settings-debian
+# Boot loader parts, so installing works without internet (BIOS and EFI)
+grub-pc
+grub-efi-amd64-bin
+grub2-common
+cryptsetup
+keyutils

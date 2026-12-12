@@ -1,0 +1,13 @@
+#!/bin/sh
+# Use the X11 session: VirtualBox resizing and clipboard are more reliable there
+set -e
+if [ ! -f /usr/share/xsessions/plasmax11.desktop ]; then
+    apt-get update
+    apt-get install -y plasma-session-x11
+fi
+test -f /usr/share/xsessions/plasmax11.desktop
+for f in /usr/share/wayland-sessions/plasma*.desktop; do
+    [ -e "$f" ] || continue
+    dpkg-divert --add --rename --divert "$f.disabled" "$f"
+done
+systemctl enable sddm NetworkManager

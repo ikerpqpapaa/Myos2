@@ -1,0 +1,7 @@
+#!/bin/sh
+# Live session only: log in automatically to Plasma (X11)
+cat > /etc/sddm.conf <<SDDM
+[Autologin]
+User=${LIVE_USERNAME:-user}
+Session=plasmax11
+SDDM

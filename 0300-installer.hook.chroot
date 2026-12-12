@@ -1,0 +1,9 @@
+#!/bin/sh
+# Swap in an offline boot loader step, and stop the build if Debian has changed it
+set -e
+test -f /usr/sbin/bootloader-config || { echo "ERROR: bootloader-config not found"; exit 1; }
+grep -rq bootloader-config /etc/calamares || { echo "ERROR: Calamares no longer calls bootloader-config"; exit 1; }
+install -m 0755 /usr/share/myos/bootloader-config /usr/sbin/bootloader-config
+command -v grub-install
+test -d /usr/lib/grub/i386-pc
+test -d /usr/lib/grub/x86_64-efi

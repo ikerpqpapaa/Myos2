@@ -1,0 +1,22 @@
+#!/bin/sh
+# VirtualBox Guest Additions from Debian Fast Track (not in Debian 13 itself)
+set -e
+cat > /etc/apt/sources.list.d/trixie-backports.sources <<SRC
+Types: deb
+URIs: http://deb.debian.org/debian
+Suites: trixie-backports
+Components: main contrib
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+SRC
+apt-get update
+apt-get install -y fasttrack-archive-keyring
+cat > /etc/apt/sources.list.d/fasttrack.sources <<SRC
+Types: deb
+URIs: http://fasttrack.debian.net/debian-fasttrack/
+Suites: trixie-fasttrack trixie-backports-staging
+Components: main contrib
+Signed-By: /usr/share/keyrings/fasttrack-archive-keyring.gpg
+SRC
+apt-get update
+apt-get install -y virtualbox-guest-utils virtualbox-guest-x11
+apt-get clean
